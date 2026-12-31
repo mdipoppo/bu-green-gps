@@ -28,6 +28,12 @@ def load_graph():
                     data[key] = float(data[key])
                 except:
                     data[key] = 0.0
+
+    # Fixes issue where one way paths prevent certian locations from being accessed
+    for u, v, k, data in list(G.edges(keys=True, data=True)):
+        if not G.has_edge(v, u):
+            G.add_edge(v, u, **data)
+
     return G
 
 buildings = load_buildings()
