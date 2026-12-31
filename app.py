@@ -193,6 +193,11 @@ elif st.session_state.page == "routes":
 
     start_node = ox.nearest_nodes(G, start_lon, start_lat)
     end_node = ox.nearest_nodes(G, end_lon, end_lat)
+    
+    if start_node == end_node: #Fixs bug where if two places share the same nearest node the app crashes
+        st.info("These places are right next to each other, so no route is needed.")
+        st.button("⬅️ Back", on_click=go_to_select)
+        st.stop()
 
     # Compute routes
     fastest = nx.shortest_path(G, start_node, end_node, weight="length")
