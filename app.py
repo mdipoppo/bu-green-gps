@@ -19,7 +19,7 @@ def load_buildings():
 # -----------------------------
 @st.cache_resource
 def load_graph():
-    G = ox.load_graphml("2BU_green_graph.graphml")
+    G = ox.load_graphml("BU_green_graph.graphml")
 
     for u, v, k, data in G.edges(keys=True, data=True):
         for key in ["length", "ndvi", "ndvi_norm", "green_cost_mild", "green_cost_super"]:
